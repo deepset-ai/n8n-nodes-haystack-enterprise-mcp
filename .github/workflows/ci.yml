@@ -72,8 +72,16 @@ jobs:
       - name: Install dependencies
         run: 'npm ci'
 
-      - name: Upgrade n8n-workflow and n8n-core to latest
-        run: 'npm install --no-save n8n-workflow@latest n8n-core@latest'
+      - name: Upgrade n8n-workflow and n8n-core to the versions the latest n8n ships
+        # Not n8n-workflow@latest / n8n-core@latest: those npm tags can run ahead of (or behind)
+        # n8n itself (n8n-core@latest is 3.x while n8n@latest still ships 2.50), so read the
+        # versions from n8n@latest's dependencies.
+        run: |
+          WORKFLOW=$(npm view n8n@latest dependencies.n8n-workflow)
+          CORE=$(npm view n8n@latest dependencies.n8n-core)
+          [ -n "$WORKFLOW" ] && [ -n "$CORE" ] || { echo "Could not read n8n@latest's dependencies"; exit 1; }
+          echo "Testing against n8n $(npm view n8n@latest version): n8n-workflow $WORKFLOW, n8n-core $CORE"
+          npm install --no-save "n8n-workflow@$WORKFLOW" "n8n-core@$CORE"
 
       - name: Build and test
         run: 'npm run build && npm run test'

@@ -159,6 +159,7 @@ export class HaystackEnterpriseMcp implements INodeType {
 		},
 		codex: {
 			categories: ['AI'],
+			subcategories: { AI: ['Tools', 'Model Context Protocol'] },
 			resources: {
 				primaryDocumentation: [
 					{
