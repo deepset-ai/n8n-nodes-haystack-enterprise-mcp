@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Node and credential icons are declared as `{ light, dark }`, using the same logo for both themes,
+  to satisfy n8n's `icon-prefer-themed-variants` lint rule. No changes to node behavior.
+
 ## 0.3.0
 
 - The node now appears under **Tools** and **Model Context Protocol** in the n8n AI node panel
