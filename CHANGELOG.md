@@ -2,9 +2,16 @@
 
 ## Unreleased
 
+## 0.3.0
+
+- The node now appears under **Tools** and **Model Context Protocol** in the n8n AI node panel
+  (`codex.subcategories`), as required by the `valid-node-categories` rule of `@n8n/node-cli` 1.x.
 - Removed the notice banners from the node and OAuth2 credential forms. The MCP server setup hint is
   now part of the **Workspace Name or ID** description; the sign-in hint is part of the **Use
   Dynamic Client Registration** description.
+- Dependency updates: `@n8n/node-cli` 1.7.3 and lockfile bumps (`n8n-core` and `n8n-workflow` 3.x
+  for dev and CI only; the peer dependencies are still `*`), `hono`, `vite`, `semver`, `axios`,
+  `stream-json`, `qs`, `basic-ftp` and `release-it`. No changes to node behavior.
 
 ## 0.2.2
 
